@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D0B14">
+<title>VEXA STORE | Mobile Legends Hub</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo"><span class="logo-icon">V</span> VEXA <b>STORE</b></a>
+    <nav class="navigation">
+        <a href="#home">الرئيسية</a>
+        <a href="#heroes">الأبطال</a>
+        <a href="#tools">الأدوات</a>
+        <a href="#builds">البيلدات</a>
+        <a href="#store">المتجر</a>
+    </nav>
+    <button class="menu-button" id="menuButton">☰</button>
+</header>
+
+<main>
+<section class="hero-section" id="home">
+    <div class="hero-content">
+        <span class="hero-label">MOBILE LEGENDS GLOBAL HUB</span>
+        <h1>اكتشف عالم <span>VEXA</span></h1>
+        <p>دليلك المتكامل لأبطال Mobile Legends والكاونترات والبيلدات والمهارات والاستراتيجيات التنافسية.</p>
+        <div class="hero-actions">
+            <a href="#heroes" class="primary-button">اكتشف الأبطال</a>
+            <a href="#tools" class="secondary-button">الأدوات التنافسية</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="hero-logo">V</div>
+        <span>MASTER YOUR GAME</span>
+    </div>
+</section>
+
+<section class="section" id="heroes">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">HERO ENCYCLOPEDIA</span>
+            <h2>موسوعة الأبطال</h2>
+        </div>
+    </div>
+
+    <div class="hero-search">
+        <input id="heroSearch" type="search"
+               placeholder="ابحث عن اسم البطل..." autocomplete="off">
+    </div>
+
+    <div class="hero-filters" id="heroFilters">
+        <button class="filter-button active" data-role="all">الكل</button>
+        <button class="filter-button" data-role="Tank">Tank</button>
+        <button class="filter-button" data-role="Fighter">Fighter</button>
+        <button class="filter-button" data-role="Assassin">Assassin</button>
+        <button class="filter-button" data-role="Mage">Mage</button>
+        <button class="filter-button" data-role="Marksman">Marksman</button>
+        <button class="filter-button" data-role="Support">Support</button>
+    </div>
+
+    <div class="hero-results-bar">
+        <span id="heroResultsCount">جاري تحميل الأبطال...</span>
+        <button type="button" id="clearHeroFilters" class="clear-hero-filters">
+            مسح البحث والفلاتر
+        </button>
+    </div>
+
+    <div class="heroes-grid" id="heroesGrid">
+        <p>جاري تحميل الأبطال...</p>
+    </div>
+</section>
+
+<section class="section" id="tools">
+    <div class="section-heading"><div><span class="section-label">COMPETITIVE TOOLS</span><h2>الأدوات التنافسية</h2></div></div>
+    <div class="tools-grid">
+        <article class="tool-card"><span>🎯</span><h3>Counter Finder</h3><p>اكتشف الأبطال المناسبين لمواجهة خصمك.</p></article>
+        <article class="tool-card"><span>⚡</span><h3>Build Creator</h3><p>أنشئ بيلداتك واحفظ تجهيزاتك.</p></article>
+        <article class="tool-card"><span>👑</span><h3>Team Builder</h3><p>كوّن فريقك وحلل توزيع الأدوار.</p></article>
+        <article class="tool-card"><span>🏆</span><h3>Tier List</h3><p>تابع تصنيفات الأبطال حسب التحديث.</p></article>
+    </div>
+</section>
+
+
+<section class="section tier-list-section" id="tierList">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">CURRENT META</span>
+            <h2>تصنيف الأبطال - Tier List</h2>
+            <p class="section-description">
+                ترتيب الأبطال حسب إحصائيات الأداء التنافسية.
+            </p>
+        </div>
+    </div>
+
+    <div class="tier-meta-info">
+        <div>
+            <span class="tier-info-label">مصدر البيانات</span>
+            <strong id="tierSource">MLBB Wiki</strong>
+        </div>
+        <div>
+            <span class="tier-info-label">آخر تحديث</span>
+            <strong id="tierUpdated">جاري التحميل...</strong>
+        </div>
+        <div>
+            <span class="tier-info-label">عدد الأبطال</span>
+            <strong id="tierTotal">--</strong>
+        </div>
+    </div>
+
+    <div class="tier-controls">
+        <input
+            type="search"
+            id="tierSearch"
+            placeholder="ابحث عن بطل داخل التصنيف..."
+            autocomplete="off"
+        >
+
+        <select id="tierSort" aria-label="ترتيب الإحصائيات">
+            <option value="score">الأفضل حسب Score</option>
+            <option value="winRate">معدل الفوز</option>
+            <option value="banRate">معدل الحظر</option>
+            <option value="pickRate">معدل الاختيار</option>
+            <option value="name">الاسم</option>
+        </select>
+    </div>
+
+    <div class="tier-filters" id="tierFilters">
+        <button type="button" class="tier-filter active" data-tier="all">الكل</button>
+        <button type="button" class="tier-filter" data-tier="S+">S+</button>
+        <button type="button" class="tier-filter" data-tier="S">S</button>
+        <button type="button" class="tier-filter" data-tier="A">A</button>
+        <button type="button" class="tier-filter" data-tier="B">B</button>
+        <button type="button" class="tier-filter" data-tier="C">C</button>
+        <button type="button" class="tier-filter" data-tier="unranked">غير مصنف</button>
+    </div>
+
+    <div id="tierStatus" class="tier-status" aria-live="polite">
+        جاري تحميل بيانات التصنيف...
+    </div>
+
+    <div id="tierListResults" class="tier-list-results"></div>
+
+    <div class="tier-legend">
+        <p><strong>S+ / S:</strong> أداء تنافسي مرتفع حسب البيانات.</p>
+        <p><strong>A / B / C:</strong> مستويات الأداء حسب ترتيب المصدر.</p>
+        <p>قد تكون بعض النتائج مبنية على عينات إحصائية منخفضة.</p>
+    </div>
+
+    <div class="data-attribution">
+        <p>
+            مصدر بيانات التصنيف والإحصائيات:
+            <a href="https://mobilelegends.fandom.com"
+               target="_blank" rel="noopener noreferrer">
+                Mobile Legends Wiki
+            </a>
+        </p>
+        <p>
+            الترخيص: CC BY-SA.
+            <a href="https://creativecommons.org/licenses/by-sa/"
+               target="_blank" rel="noopener noreferrer">
+                تفاصيل الترخيص
+            </a>
+        </p>
+        <p>
+            تم تنسيق البيانات وعرضها داخل VEXA STORE.
+            الترخيص المذكور خاص بالمحتوى المستند إلى المصدر،
+            ولا يشمل صور وأصول لعبة Mobile Legends التابعة لـ Moonton.
+        </p>
+    </div>
+</section>
+
+
+<section class="section role-rankings-section" id="roleRankings">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">BEST HEROES</span>
+            <h2>أفضل الأبطال حسب التخصص والمسار</h2>
+            <p class="section-description">
+                اكتشف أفضل الأبطال وقارن إحصائياتهم حسب كل دور ومسار.
+            </p>
+        </div>
+    </div>
+
+    <div class="role-ranking-tabs">
+        <button class="role-tab active" data-category="roles">الأدوار</button>
+        <button class="role-tab" data-category="lanes">المسارات</button>
+    </div>
+
+    <div id="roleRankingFilters" class="role-ranking-filters"></div>
+
+    <div id="roleRankingStatus" class="role-ranking-status">
+        جاري تحميل التصنيفات...
+    </div>
+
+    <div id="roleRankingBest"></div>
+
+    <div class="role-ranking-list-heading">
+        <h3>جميع الأبطال في التصنيف</h3>
+        <span id="roleRankingCount">--</span>
+    </div>
+
+    <div id="roleRankingList" class="role-ranking-list"></div>
+
+    <p class="role-ranking-note">
+        الترتيب حسب Score في مصدر البيانات. النتائج إحصائية وليست ضمانًا
+        للفوز، وقد تتغير مع تحديث بيانات اللعبة.
+    </p>
+</section>
+
+<section class="section" id="builds">
+    <div class="section-heading"><div><span class="section-label">PRO BUILDS</span><h2>البيلدات والتجهيزات</h2></div></div>
+    <div class="coming-soon">BUILD SYSTEM — COMING SOON</div>
+</section>
+
+<section class="section" id="store">
+    <div class="section-heading"><div><span class="section-label">VEXA MARKET</span><h2>متجر VEXA</h2></div></div>
+    <div class="coming-soon">DIGITAL STORE — COMING SOON</div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="logo"><span class="logo-icon">V</span> VEXA <b>STORE</b></div>
+    <p>منصة مستقلة من صنع المعجبين، غير تابعة رسميًا لشركة Moonton.</p>
+    <span>© 2026 VEXA STORE</span>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

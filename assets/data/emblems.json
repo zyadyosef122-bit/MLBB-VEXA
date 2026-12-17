@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "tank",
+    "name": "Tank Emblem",
+    "role": "Tank",
+    "description": "HP and resistances",
+    "bestFor": "Engage tanks and EXP lane tanks.",
+    "image": "https://mlbbdex.com/visuels/emblemes/tank-emblem.webp"
+  },
+  {
+    "slug": "fighter",
+    "name": "Fighter Emblem",
+    "role": "Fighter",
+    "description": "Attack damage and lifesteal",
+    "bestFor": "EXP lane fighters who need to win their duel.",
+    "image": "https://mlbbdex.com/visuels/emblemes/fighter-emblem.webp"
+  },
+  {
+    "slug": "assassin",
+    "name": "Assassin Emblem",
+    "role": "Assassin",
+    "description": "Attack damage and physical penetration",
+    "bestFor": "Physical junglers and assassins.",
+    "image": "https://mlbbdex.com/visuels/emblemes/assassin-emblem.webp"
+  },
+  {
+    "slug": "mage",
+    "name": "Mage Emblem",
+    "role": "Mage",
+    "description": "Magic power and magic penetration",
+    "bestFor": "Mid lane mages.",
+    "image": "https://mlbbdex.com/visuels/emblemes/mage-emblem.webp"
+  },
+  {
+    "slug": "marksman",
+    "name": "Marksman Emblem",
+    "role": "Marksman",
+    "description": "Attack speed and attack damage",
+    "bestFor": "Gold lane marksmen.",
+    "image": "https://mlbbdex.com/visuels/emblemes/marksman-emblem.webp"
+  },
+  {
+    "slug": "support",
+    "name": "Support Emblem",
+    "role": "Support",
+    "description": "Cooldown reduction and movement speed",
+    "bestFor": "Supports and non-tank roamers.",
+    "image": "https://mlbbdex.com/visuels/emblemes/support-emblem.webp"
+  }
+]

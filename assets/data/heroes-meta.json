@@ -1,0 +1,11 @@
+{
+  "provider": "MLBBDex API",
+  "source": "Mobile Legends Wiki",
+  "source_url": "https://mobilelegends.fandom.com",
+  "api_url": "https://mlbbdex.com/en/api-doc",
+  "retrieved_at": "2026-12-17 09:03:52 UTC",
+  "hero_count": 134,
+  "failed_profiles": [],
+  "remote_hero_count": 134,
+  "local_preserved_count": 1
+}

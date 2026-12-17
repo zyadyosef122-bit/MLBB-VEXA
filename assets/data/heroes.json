@@ -1,0 +1,44 @@
+[
+  {
+    "id": "dori",
+    "name": "Dori",
+    "role": "Mage",
+    "description": "بطلة ساحرة جديدة تعتمد على قدراتها السحرية ومساندة الفريق.",
+    "image": "assets/images/heroes/dori.jpg"
+  },
+  {
+    "id": "tigreal",
+    "name": "Tigreal",
+    "role": "Tank",
+    "description": "مقاتل دفاعي قوي يتميز بالتحكم الجماعي في المعارك.",
+    "image": "assets/images/heroes/tigreal.jpg"
+  },
+  {
+    "id": "zilong",
+    "name": "Zilong",
+    "role": "Fighter",
+    "description": "مقاتل سريع يمتلك قدرة عالية على مطاردة الخصوم.",
+    "image": "assets/images/heroes/zilong.jpg"
+  },
+  {
+    "id": "saber",
+    "name": "Saber",
+    "role": "Assassin",
+    "description": "قاتل متخصص في استهداف الأبطال الضعفاء.",
+    "image": "assets/images/heroes/saber.jpg"
+  },
+  {
+    "id": "miya",
+    "name": "Miya",
+    "role": "Marksman",
+    "description": "رامية تعتمد على الهجمات الأساسية والضرر المستمر.",
+    "image": "assets/images/heroes/miya.jpg"
+  },
+  {
+    "id": "estes",
+    "name": "Estes",
+    "role": "Support",
+    "description": "داعم متخصص في علاج أعضاء الفريق.",
+    "image": "assets/images/heroes/estes.jpg"
+  }
+]

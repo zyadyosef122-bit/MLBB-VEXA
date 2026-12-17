@@ -1,0 +1,151 @@
+[
+  {
+    "slug": "aegis",
+    "name": "Aegis",
+    "description": "Grants a shield to yourself and nearby allies.",
+    "cooldown": 75,
+    "roles": [
+      "Support",
+      "Tank"
+    ],
+    "bestFor": "Supports and protective tanks.",
+    "image": "https://mlbbdex.com/visuels/sorts/aegis.webp"
+  },
+  {
+    "slug": "arrival",
+    "name": "Arrival",
+    "description": "Teleports the hero to an allied turret or minion.",
+    "cooldown": 90,
+    "roles": [
+      "Fighter",
+      "Tank"
+    ],
+    "bestFor": "Solo lane heroes who need to get back fast after recalling.",
+    "image": "https://mlbbdex.com/visuels/sorts/arrival.webp"
+  },
+  {
+    "slug": "execute",
+    "name": "Execute",
+    "description": "Deals damage based on the target's missing HP.",
+    "cooldown": 60,
+    "roles": [
+      "Assassin",
+      "Fighter",
+      "Mage"
+    ],
+    "bestFor": "Junglers and assassins who need to secure kills.",
+    "image": "https://mlbbdex.com/visuels/sorts/execute.webp"
+  },
+  {
+    "slug": "flameshot",
+    "name": "Flameshot",
+    "description": "Fires a flaming shot that knocks back nearby enemies and deals Magic Damage that grows with distance.",
+    "cooldown": 50,
+    "roles": [
+      "Mage",
+      "Marksman"
+    ],
+    "bestFor": "Mages and marksmen who need to finish from range or peel.",
+    "image": "https://mlbbdex.com/visuels/sorts/flameshot.webp"
+  },
+  {
+    "slug": "flicker",
+    "name": "Flicker",
+    "description": "Teleports the hero a short distance.",
+    "cooldown": 120,
+    "roles": [
+      "Tank",
+      "Mage",
+      "Support",
+      "Fighter",
+      "Assassin",
+      "Marksman"
+    ],
+    "bestFor": "Almost everyone: initiating, escaping, animation canceling.",
+    "image": "https://mlbbdex.com/visuels/sorts/flicker.webp"
+  },
+  {
+    "slug": "inspire",
+    "name": "Inspire",
+    "description": "Greatly increases attack speed and ignores part of the target's armor.",
+    "cooldown": 75,
+    "roles": [
+      "Marksman"
+    ],
+    "bestFor": "Marksmen that rely on basic attacks.",
+    "image": "https://mlbbdex.com/visuels/sorts/inspire.webp"
+  },
+  {
+    "slug": "petrify",
+    "name": "Petrify",
+    "description": "Slows, then immobilizes nearby enemies.",
+    "cooldown": 60,
+    "roles": [
+      "Tank",
+      "Support"
+    ],
+    "bestFor": "Tanks without reliable crowd control.",
+    "image": "https://mlbbdex.com/visuels/sorts/petrify.webp"
+  },
+  {
+    "slug": "purify",
+    "name": "Purify",
+    "description": "Removes crowd control effects and grants brief immunity.",
+    "cooldown": 90,
+    "roles": [
+      "Marksman",
+      "Mage",
+      "Fighter"
+    ],
+    "bestFor": "Carries targeted by a single crowd control: against Chou, Franco, Kaja.",
+    "image": "https://mlbbdex.com/visuels/sorts/purify.webp"
+  },
+  {
+    "slug": "retribution",
+    "name": "Retribution",
+    "description": "Deals heavy damage to a monster and speeds up jungle farming.",
+    "cooldown": 35,
+    "roles": [
+      "Assassin",
+      "Fighter",
+      "Marksman"
+    ],
+    "bestFor": "Mandatory for the jungler.",
+    "image": "https://mlbbdex.com/visuels/sorts/retribution.webp"
+  },
+  {
+    "slug": "revitalize",
+    "name": "Revitalize",
+    "description": "Creates an area that heals allies inside it.",
+    "cooldown": 60,
+    "roles": [
+      "Support"
+    ],
+    "bestFor": "Supports against damage spread over time.",
+    "image": "https://mlbbdex.com/visuels/sorts/revitalize.webp"
+  },
+  {
+    "slug": "sprint",
+    "name": "Sprint",
+    "description": "Increases movement speed and removes slows.",
+    "cooldown": 100,
+    "roles": [
+      "Marksman",
+      "Mage"
+    ],
+    "bestFor": "Heroes without mobility who need to reposition.",
+    "image": "https://mlbbdex.com/visuels/sorts/sprint.webp"
+  },
+  {
+    "slug": "vengeance",
+    "name": "Vengeance",
+    "description": "Reflects part of the damage taken for the duration.",
+    "cooldown": 75,
+    "roles": [
+      "Fighter",
+      "Tank"
+    ],
+    "bestFor": "EXP lane fighters.",
+    "image": "https://mlbbdex.com/visuels/sorts/vengeance.webp"
+  }
+]
