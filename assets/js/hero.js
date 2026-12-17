@@ -22,6 +22,23 @@ function section(title, className = 'detail-section') {
     return box;
 }
 
+function updateHeroSEO(hero, seoDescription) {
+    const description = seoDescription ||
+        `${hero.name} - معلومات ومهارات ${hero.name} في موسوعة VEXA STORE للعبة Mobile Legends.`;
+
+    document.title = `${hero.name} | Mobile Legends | VEXA STORE`;
+
+    let meta = document.querySelector('meta[name="description"]');
+
+    if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'description';
+        document.head.append(meta);
+    }
+
+    meta.content = description;
+}
+
 function addList(box, values, className = 'detail-list') {
     const list = el('ul', className);
 
@@ -32,11 +49,11 @@ function addList(box, values, className = 'detail-list') {
     box.append(list);
 }
 
-function renderHero(hero) {
+function renderHero(hero, seo = null) {
     const profile = hero.profile || {};
     const analysis = profile.analysis || {};
 
-    document.title = `${hero.name} | VEXA STORE`;
+    updateHeroSEO(hero, seo?.description_ar);
     detailsRoot.replaceChildren();
 
     const header = el('section', 'hero-profile-header');
@@ -547,6 +564,17 @@ async function loadHero() {
         if (!response.ok) throw new Error('Database unavailable');
 
         const heroes = await response.json();
+
+        let seoEntries = [];
+        try {
+            const seoResponse = await fetch('assets/data/heroes-seo-ar.json');
+            if (seoResponse.ok) {
+                seoEntries = await seoResponse.json();
+            }
+        } catch (seoError) {
+            console.warn('SEO descriptions unavailable:', seoError);
+        }
+
         const hero = heroes.find(item => item.id === id);
 
         if (!hero) {
@@ -554,7 +582,8 @@ async function loadHero() {
             return;
         }
 
-        renderHero(hero);
+        const seo = seoEntries.find(item => item.id === id);
+        renderHero(hero, seo);
         await renderCompetitiveData(hero, heroes);
     } catch (error) {
         console.error(error);
