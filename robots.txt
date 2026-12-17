@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zyadyosef122-bit.github.io/MLBB-VEXA/sitemap.xml
