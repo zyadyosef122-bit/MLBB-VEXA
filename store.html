@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090711">
+    <meta name="description" content="متجر ABYSS STORE لعالم Mobile Legends">
+    <title>ABYSS STORE | متجر الشحن</title>
+
+    <link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body>
+
+<header class="store-header">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">V</span>
+        <span>ABYSS <b>STORE</b></span>
+    </a>
+
+    <nav>
+        <a href="index.html">الموسوعة</a>
+        <a href="#products">الباقات</a>
+        <a href="#orders">طلباتي</a>
+    </nav>
+
+    <button class="login-button" id="loginButton">
+        تسجيل الدخول
+    </button>
+</header>
+
+<main>
+
+    <section class="store-hero">
+        <div class="hero-content">
+            <span class="eyebrow">ABYSS DIGITAL MARKET</span>
+
+            <h1>
+                ارتقِ بتجربتك في
+                <span>Mobile Legends</span>
+            </h1>
+
+            <p>
+                متجر ABYSS للشحن والطلبات،
+                بتجربة سهلة وتصميم احترافي.
+            </p>
+
+            <a href="#products" class="primary-button">
+                استكشف الباقات
+            </a>
+        </div>
+
+        <div class="hero-symbol">V</div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">DIAMOND PACKAGES</span>
+                <h2>باقات الشحن</h2>
+            </div>
+            <span class="live-status">المتجر</span>
+        </div>
+
+        <div id="productsGrid" class="products-grid">
+            <div class="loading">جارٍ تحميل الباقات...</div>
+        </div>
+    </section>
+
+    <section class="section admin-panel" id="adminPanel" hidden>
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ABYSS CONTROL CENTER</span>
+                <h2>لوحة إدارة المتجر</h2>
+            </div>
+            <span class="live-status">للمسؤول فقط</span>
+        </div>
+
+        <div class="admin-card">
+            <h3>إضافة باقة جديدة</h3>
+
+            <form id="productForm" class="admin-form">
+                <label for="productSku">رمز الباقة (SKU)</label>
+                <input id="productSku" type="text" required maxlength="40"
+                    pattern="[A-Z0-9_-]{3,40}" placeholder="MLBB_86">
+
+                <label for="productName">اسم الباقة</label>
+                <input id="productName" type="text" required maxlength="100"
+                    placeholder="86 ماسة">
+
+                <label for="productDescription">وصف الباقة</label>
+                <textarea id="productDescription" maxlength="500"
+                    placeholder="تفاصيل الباقة"></textarea>
+
+                <label for="productPrice">السعر بالجنيه المصري</label>
+                <input id="productPrice" type="number" required min="0"
+                    step="0.01" placeholder="50.00">
+
+                <button class="primary-button" id="productSubmit" type="submit">
+                    إضافة الباقة
+                </button>
+            </form>
+
+            <p id="adminMessage" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="admin-card">
+            <h3>إدارة الباقات الحالية</h3>
+            <div id="adminProductsList">
+                جارٍ تحميل الباقات...
+            </div>
+        </div>
+
+        <div class="admin-card" id="adminOrdersCard">
+            <div class="admin-orders-heading">
+                <h3>إدارة الطلبات</h3>
+                <button type="button" class="primary-button"
+                    id="refreshAdminOrders">تحديث الطلبات</button>
+            </div>
+            <p id="adminOrdersMessage" role="status" aria-live="polite"></p>
+
+                <div class="admin-order-stats" id="adminOrderStats">
+                    <div class="admin-stat">
+                        <span>إجمالي الطلبات</span>
+                        <strong id="statTotal">0</strong>
+                    </div>
+                    <div class="admin-stat">
+                        <span>بانتظار الدفع</span>
+                        <strong id="statPending">0</strong>
+                    </div>
+                    <div class="admin-stat">
+                        <span>قيد التنفيذ</span>
+                        <strong id="statProcessing">0</strong>
+                    </div>
+                    <div class="admin-stat">
+                        <span>مكتملة</span>
+                        <strong id="statCompleted">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-order-filters">
+                    <input id="adminOrderSearch" type="search"
+                        placeholder="ابحث برقم الطلب أو اللاعب أو البريد">
+                    <select id="adminOrderFilter">
+                        <option value="all">كل الحالات</option>
+                        <option value="awaiting_payment">بانتظار الدفع</option>
+                        <option value="paid">تم الدفع</option>
+                        <option value="processing">قيد التنفيذ</option>
+                        <option value="completed">مكتملة</option>
+                        <option value="failed">فشلت</option>
+                        <option value="cancelled">ملغاة</option>
+                        <option value="refunded">مستردة</option>
+                    </select>
+                </div>
+
+                <div id="adminOrdersList">سيتم تحميل الطلبات عند فتح لوحة الإدارة.</div>
+        </div>
+    </section>
+
+    <section class="section" id="orders">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR ACTIVITY</span>
+                <h2>طلباتي</h2>
+            </div>
+        </div>
+
+        <div id="ordersList" class="orders-list">
+            سجّل الدخول لعرض طلباتك.
+        </div>
+    </section>
+
+    <section class="auth-modal" id="authModal" hidden>
+        <div class="auth-card">
+            <button class="auth-close" id="authClose" type="button">×</button>
+            <span class="eyebrow">ABYSS ACCOUNT</span>
+            <h2 id="authTitle">تسجيل الدخول</h2>
+            <p id="authDescription">سجّل الدخول للوصول إلى حسابك وطلباتك.</p>
+            <form id="authForm">
+                <label for="authEmail">البريد الإلكتروني</label>
+                <input id="authEmail" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com">
+                <label for="authPassword">كلمة المرور</label>
+                <input id="authPassword" type="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="12 حرفًا على الأقل">
+                <button class="primary-button" id="authSubmit" type="submit">تسجيل الدخول</button>
+            </form>
+            <p class="auth-switch">
+                <span id="authSwitchText">ليس لديك حساب؟</span>
+                <button id="authSwitch" type="button">إنشاء حساب</button>
+            </p>
+            <p id="authMessage" role="status" aria-live="polite"></p>
+        </div>
+    </section>
+</main>
+
+<footer class="store-footer">
+    <div class="brand">
+        <span class="brand-icon">V</span>
+        ABYSS <b>STORE</b>
+    </div>
+
+    <p>
+        منصة مستقلة من صنع المعجبين،
+        غير تابعة رسميًا لشركة Moonton.
+    </p>
+
+    <span>© 2026 ABYSS STORE</span>
+</footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin-payments.js" defer></script>
+
+<script src="assets/js/order-whatsapp.js" defer></script>
+<script src="assets/js/orders-ui.js" defer></script>
+    <script src="assets/js/admin-orders.js" defer></script>
+</body>
+</html>
