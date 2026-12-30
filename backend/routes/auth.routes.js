@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const db = require('../database/database');
 
 const auth = require('../services/auth.service');
 const sessions = require('../services/session.service');
@@ -48,7 +49,15 @@ router.post('/register', async (req, res) => {
 
         return res.status(201).json({
             success: true,
-            user
+            user: {
+                ...user,
+                ...(
+                    db.prepare(`
+                        SELECT username, display_name, bio, avatar_path
+                        FROM users WHERE id = ?
+                    `).get(user.id) || {}
+                )
+            }
         });
     } catch (error) {
         const knownErrors = {
@@ -115,7 +124,11 @@ router.get('/me', requireAuth, (req, res) => {
         user: {
             id: req.user.id,
             email: req.user.email,
-            role: req.user.role
+            role: req.user.role,
+            username: req.user.username,
+            display_name: req.user.display_name,
+            bio: req.user.bio,
+            avatar_path: req.user.avatar_path
         }
     });
 });

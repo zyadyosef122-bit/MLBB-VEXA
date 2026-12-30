@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0D0B14">
+    <title>أعضاء المجتمع | ABYSS STORE</title>
+    <link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+    <header class="community-header">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">V</span>
+            <span>ABYSS <b>STORE</b></span>
+        </a>
+        <nav>
+            <a href="community.html">المجتمع</a>
+            <a class="active" href="members.html">الأعضاء</a>
+        </nav>
+        <a class="login-link" href="account.html">الحساب</a>
+    </header>
+
+    <main class="community-main">
+        <section class="community-hero">
+            <div>
+                <span class="eyebrow">ABYSS COMMUNITY</span>
+                <h1>أعضاء <span>المجتمع</span></h1>
+                <p>تعرّف على اللاعبين واستكشف ملفاتهم الشخصية.</p>
+            </div>
+            <div class="hero-symbol">✦</div>
+        </section>
+
+        <section class="panel members-search-panel">
+            <input id="memberSearch" type="search" maxlength="40"
+                placeholder="ابحث باسم العضو أو اسم المستخدم...">
+            <button id="searchButton" type="button">بحث</button>
+        </section>
+
+        <div class="feed-heading">
+            <h2>الأعضاء</h2>
+            <button id="refreshMembers" class="refresh-button" type="button">تحديث ↻</button>
+        </div>
+
+        <div id="membersContainer" class="members-grid">
+            <div class="loading-state">جارٍ تحميل الأعضاء...</div>
+        </div>
+
+        <a class="community-back-link" href="community.html">← العودة إلى المجتمع</a>
+    </main>
+
+    <footer>© ABYSS STORE — COMMUNITY</footer>
+    <script src="assets/js/members.js"></script>
+</body>
+</html>

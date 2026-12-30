@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0D0B14">
+    <title>المنشور | ABYSS STORE</title>
+    <link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+    <header class="community-header">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">V</span>
+            <span>ABYSS <b>STORE</b></span>
+        </a>
+        <nav>
+            <a href="community.html">المجتمع</a>
+            <a href="members.html">الأعضاء</a>
+        </nav>
+        <a class="login-link" href="account.html">الحساب</a>
+    </header>
+
+    <main class="community-main community-page-narrow">
+        <section class="community-hero">
+            <div>
+                <span class="eyebrow">ABYSS COMMUNITY</span>
+                <h1>تفاصيل <span>المنشور</span></h1>
+                <p>اقرأ المنشور وشارك في النقاش.</p>
+            </div>
+            <div class="hero-symbol">✦</div>
+        </section>
+
+        <div id="postContainer" class="posts-container">
+            <div class="loading-state">جارٍ تحميل المنشور...</div>
+        </div>
+        <div id="mediationPanelMount"></div>
+
+        <section class="panel community-detail-comments">
+            <div class="feed-heading">
+                <h2>التعليقات والردود</h2>
+                <span id="commentsCount"></span>
+            </div>
+            <div id="commentsList" class="comments-list">
+                جارٍ تحميل التعليقات...
+            </div>
+
+            <form id="commentForm" class="community-detail-comment-form">
+                <input id="commentInput" maxlength="2000"
+                    placeholder="اكتب تعليقك..." required>
+                <button type="submit" id="commentSubmit">إرسال</button>
+            </form>
+            <p id="commentMessage" class="form-message" role="status"></p>
+        </section>
+
+        <a class="community-back-link" href="community.html">← العودة إلى المجتمع</a>
+    </main>
+
+    <footer>© ABYSS STORE — COMMUNITY</footer>
+    <script src="assets/js/post.js"></script>
+<script src="assets/js/mediation-post.js"></script>
+</body>
+</html>

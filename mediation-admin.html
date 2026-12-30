@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABYSS ADMIN — إدارة الوساطة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+.mediation-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mediation-actions select{min-width:150px}
+.mediation-actions button{cursor:pointer}
+.mediation-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}
+.mediation-card p{overflow-wrap:anywhere}
+.mediation-status{color:var(--blue);font-weight:800}
+.mediation-muted{color:var(--muted);font-size:13px}
+.mediation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mediation-card button{padding:9px 13px;border:0;border-radius:8px;background:var(--purple);color:white;font-family:inherit}
+.mediation-card button.danger{background:#9f3434}
+.mediation-card select{padding:9px;border-radius:8px;background:var(--panel2);color:var(--text);border:1px solid var(--border);font-family:inherit}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">ABYSS <span>ADMIN</span></div>
+<p>إدارة المجتمع</p>
+<a href="admin.html">لوحة الإدارة الرئيسية</a>
+<a href="community.html">العودة للمجتمع</a>
+</aside>
+<main class="main">
+<header>
+<div><small>ABYSS STORE / MEDIATION CONTROL</small><h1>إدارة الوساطة</h1></div>
+<button id="refresh">تحديث البيانات</button>
+</header>
+<div id="notice"></div>
+
+<section class="panel">
+<h2>طلبات الوساطة</h2>
+<p class="mediation-muted">راجع الطلبات، وعيّن وسيطًا من المشرفين المؤهلين، ثم أغلق الطلب عند انتهائه.</p>
+<div id="requests">جارٍ تحميل الطلبات...</div>
+</section>
+
+<section class="panel">
+<h2>تأهيل المنشورات</h2>
+<p class="mediation-muted">فعّل الوساطة فقط لمنشورات الخدمات والإعلانات المجتمعية المؤهلة.</p>
+<div id="posts">جارٍ تحميل المنشورات...</div>
+</section>
+</main>
+</div>
+<script src="assets/js/mediation-admin.js"></script>
+</body>
+</html>

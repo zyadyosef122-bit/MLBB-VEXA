@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0D0B14">
+    <title>إنشاء منشور | ABYSS STORE</title>
+    <link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+    <header class="community-header">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">V</span>
+            <span>ABYSS <b>STORE</b></span>
+        </a>
+        <nav>
+            <a href="community.html">المجتمع</a>
+            <a href="members.html">الأعضاء</a>
+        </nav>
+        <a class="login-link" href="account.html">الحساب</a>
+    </header>
+
+    <main class="community-main community-page-narrow">
+        <section class="community-hero">
+            <div>
+                <span class="eyebrow">ABYSS COMMUNITY</span>
+                <h1>إنشاء <span>منشور</span></h1>
+                <p>شارك أفكارك وصورك مع مجتمع اللاعبين.</p>
+            </div>
+            <div class="hero-symbol">✦</div>
+        </section>
+
+        <section class="panel community-form-panel">
+            <form id="createPostForm">
+                <label class="community-field-label" for="postContent">محتوى المنشور</label>
+                <textarea id="postContent" maxlength="5000"
+                    placeholder="اكتب ما تريد مشاركته..." rows="7"></textarea>
+
+                <div class="image-picker">
+                    <label for="postImage" class="image-picker-button">📷 إضافة صورة</label>
+                    <input type="file" id="postImage"
+                        accept="image/jpeg,image/png,image/webp" hidden>
+                    <span class="image-limit">JPEG / PNG / WebP — حتى 2MB</span>
+                    <div id="imagePreviewContainer" hidden class="community-preview">
+                        <img id="imagePreview" alt="معاينة الصورة">
+                        <button type="button" id="removeImageButton">إزالة الصورة</button>
+                    </div>
+                </div>
+
+                <div class="community-form-footer">
+                    <span id="charCount">0 / 5000</span>
+                    <button type="submit" id="publishButton">نشر المنشور</button>
+                </div>
+                <p id="formMessage" class="form-message" role="status"></p>
+            </form>
+            <p class="login-hint">يجب تسجيل الدخول للنشر.
+                <a href="account.html">تسجيل الدخول</a>
+            </p>
+        </section>
+
+        <a class="community-back-link" href="community.html">← العودة إلى المجتمع</a>
+    </main>
+
+    <footer>© ABYSS STORE — COMMUNITY</footer>
+    <script src="assets/js/create-post.js"></script>
+</body>
+</html>

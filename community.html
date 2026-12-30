@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0D0B14">
+    <title>المجتمع | ABYSS STORE</title>
+    <link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+    <header class="community-header">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">V</span>
+            <span>ABYSS <b>STORE</b></span>
+        </a>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="hero.html">الأبطال</a>
+            <a href="store.html">المتجر</a>
+            <a class="active" href="community.html">المجتمع</a>
+            <a href="members.html">الأعضاء</a>
+        </nav>
+        <a class="login-link" href="account.html">تسجيل الدخول</a>
+    </header>
+
+    <main class="community-main">
+        <section class="community-hero">
+            <div>
+                <span class="eyebrow">ABYSS COMMUNITY</span>
+                <h1>مجتمع <span>ABYSS</span></h1>
+                <p>شارك أفكارك، ناقش اللاعبين، وتابع أحدث المنشورات.</p>
+            </div>
+            <div class="hero-symbol">✦</div>
+        </section>
+
+        <section class="community-layout">
+            <div class="feed-column">
+                <section class="community-create-cta panel">
+                    <div>
+                        <span class="online-dot">COMMUNITY</span>
+                        <h2>لديك شيء لمشاركته؟</h2>
+                        <p>ابدأ نقاشًا جديدًا وشارك أفكارك مع أعضاء ABYSS.</p>
+                    </div>
+                    <a class="community-primary-link" href="create-post.html">
+                        + إنشاء منشور
+                    </a>
+                </section>
+
+                <div class="feed-heading">
+                    <h2>أحدث المنشورات</h2>
+                    <button id="refreshButton" class="refresh-button" type="button">تحديث ↻</button>
+                </div>
+
+                <div id="postsContainer" class="posts-container">
+                    <div class="loading-state">جارٍ تحميل المنشورات...</div>
+                </div>
+                <button id="loadMoreButton" class="load-more" type="button" hidden>
+                    تحميل المزيد
+                </button>
+            </div>
+
+            <aside class="sidebar">
+                <section class="panel community-info">
+                    <span class="info-icon">✦</span>
+                    <h3>مرحبًا بك في المجتمع</h3>
+                    <p>مساحة للاعبين لمشاركة الخبرات والأفكار والنقاشات المتعلقة باللعبة.</p>
+                    <div class="info-line"><span>المنشورات</span><b>مجتمع اللاعبين</b></div>
+                    <div class="info-line"><span>التفاعل</span><b>إعجابات وتعليقات</b></div>
+                </section>
+                <section class="panel rules-panel">
+                    <h3>إرشادات المجتمع</h3>
+                    <ul>
+                        <li>احترم جميع أعضاء المجتمع.</li>
+                        <li>تجنب الإساءة والمحتوى المخالف.</li>
+                        <li>شارك محتوى مفيدًا وواضحًا.</li>
+                        <li>لا تنشر بياناتك الشخصية.</li>
+                    </ul>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <footer>© ABYSS STORE — COMMUNITY</footer>
+    <script src="assets/js/community.js?v=20261230-2"></script>
+</body>
+</html>

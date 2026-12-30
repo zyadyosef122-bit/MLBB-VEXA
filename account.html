@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0D0B14">
+    <title>الحساب | ABYSS STORE</title>
+    <link rel="stylesheet" href="assets/css/account.css">
+</head>
+<body>
+    <header class="account-header">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">V</span>
+            <span>ABYSS <b>STORE</b></span>
+        </a>
+        <a href="community.html">العودة للمجتمع ←</a>
+    </header>
+
+    <main class="account-main">
+        <section class="account-card">
+            <div class="account-logo">✦</div>
+            <span class="eyebrow">ABYSS MEMBERS</span>
+            <h1>حسابك في <span>ABYSS</span></h1>
+            <p class="subtitle">سجّل الدخول أو أنشئ حسابًا للانضمام إلى المجتمع.</p>
+
+            <div id="accountStatus" class="account-status" hidden></div>
+
+            <div id="authForms">
+                <div class="tabs">
+                    <button type="button" class="tab active" data-tab="login">تسجيل الدخول</button>
+                    <button type="button" class="tab" data-tab="register">إنشاء حساب</button>
+                </div>
+
+                <form id="loginForm">
+                    <label for="loginEmail">البريد الإلكتروني</label>
+                    <input id="loginEmail" type="email" autocomplete="email"
+                        placeholder="name@example.com" required>
+
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input id="loginPassword" type="password"
+                        autocomplete="current-password" required>
+
+                    <button class="primary-button" type="submit">دخول إلى الحساب</button>
+                </form>
+
+                <form id="registerForm" hidden>
+                    <label for="registerEmail">البريد الإلكتروني</label>
+                    <input id="registerEmail" type="email" autocomplete="email"
+                        placeholder="name@example.com" required>
+
+                    <label for="registerPassword">كلمة المرور</label>
+                    <input id="registerPassword" type="password"
+                        autocomplete="new-password" minlength="12" maxlength="128" required>
+                    <small>يجب أن تتكون كلمة المرور من 12 حرفًا على الأقل.</small>
+
+                    <button class="primary-button" type="submit">إنشاء الحساب</button>
+                </form>
+            </div>
+
+            <div id="loggedInPanel" hidden>
+                <div class="user-symbol">✓</div>
+                <h2>أنت مسجل الدخول</h2>
+                <p id="userEmail"></p>
+                <a class="primary-button link-button" href="profile.html">عرض ملفي الشخصي</a>
+                <a class="secondary-button link-button" href="edit-profile.html">تعديل الملف الشخصي</a>
+                <a class="secondary-button link-button" href="community.html">الانتقال إلى المجتمع</a>
+                <button id="logoutButton" class="secondary-button" type="button">تسجيل الخروج</button>
+            </div>
+
+            <p class="footer-note">ABYSS STORE · COMMUNITY ACCOUNT</p>
+        </section>
+    </main>
+
+    <script src="assets/js/account.js"></script>
+</body>
+</html>

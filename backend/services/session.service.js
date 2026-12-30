@@ -36,6 +36,10 @@ function getSession(token) {
             users.email,
             users.role,
             users.community_role,
+            users.username,
+            users.display_name,
+            users.bio,
+            users.avatar_path,
             sessions.expires_at
         FROM sessions
         JOIN users ON users.id = sessions.user_id
@@ -55,6 +59,10 @@ function getSession(token) {
         email: session.email,
         role: session.role,
         community_role: session.community_role,
+        username: session.username,
+        display_name: session.display_name,
+        bio: session.bio,
+        avatar_path: session.avatar_path,
         expiresAt: session.expires_at
     };
 }

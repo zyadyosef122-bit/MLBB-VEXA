@@ -24,12 +24,34 @@ async function register(email, password) {
     const passwordHash = await scrypt(password, salt);
 
     try {
-        const result = db.prepare(`
-            INSERT INTO users (email, password_hash)
-            VALUES (?, ?)
-        `).run(email, `${salt}:${passwordHash}`);
+        const local = email.split('@')[0]
+            .normalize('NFKD')
+            .toLowerCase()
+            .replace(/[^a-z0-9_]/g, '')
+            .slice(0, 18);
 
-        return { id: Number(result.lastInsertRowid), email };
+        const base = local.length >= 3 ? local : 'member';
+        let username = base;
+        let suffix = 1;
+
+        while (db.prepare(
+            'SELECT id FROM users WHERE username = ? COLLATE NOCASE'
+        ).get(username)) {
+            username = `${base}${suffix++}`;
+        }
+
+        const result = db.prepare(`
+            INSERT INTO users
+                (email, password_hash, username, display_name)
+            VALUES (?, ?, ?, ?)
+        `).run(email, `${salt}:${passwordHash}`, username, username);
+
+        return {
+            id: Number(result.lastInsertRowid),
+            email,
+            username,
+            display_name: username
+        };
     } catch (error) {
         if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') {
             throw new Error('EMAIL_ALREADY_EXISTS');

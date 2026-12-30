@@ -2,6 +2,10 @@ const express = require('express');
 
 const community = require('../services/community.service');
 const sessions = require('../services/session.service');
+const uploadCommunityImage = require('../middleware/community-upload');
+const fs = require('fs/promises');
+const path = require('path');
+const crypto = require('crypto');
 
 function optionalAuth(req, res, next) {
     const token = req.cookies?.vexa_session;
@@ -27,6 +31,10 @@ const {
 } = require('../middleware/community-auth');
 
 const router = express.Router();
+
+const DATA_DIR = process.env.ABYSS_DATA_DIR
+    ? path.resolve(process.env.ABYSS_DATA_DIR)
+    : path.join(__dirname, '../storage');
 
 function sendError(res, error, fallback) {
     const errors = {
@@ -107,11 +115,54 @@ router.get('/', optionalAuth, (req, res) => {
 // CREATE POST
 // ==========================================
 
-router.post('/', requireAuth, (req, res) => {
+router.post('/', requireAuth, uploadCommunityImage, async (req, res) => {
+    let savedFile = null;
+
     try {
+        let imagePath = null;
+
+        if (req.file) {
+            const buffer = req.file.buffer;
+
+            const isJpeg =
+                buffer.length >= 3 &&
+                buffer[0] === 0xFF &&
+                buffer[1] === 0xD8 &&
+                buffer[2] === 0xFF;
+
+            const isPng =
+                buffer.length >= 8 &&
+                buffer.subarray(0, 8).equals(
+                    Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
+                );
+
+            const isWebp =
+                buffer.length >= 12 &&
+                buffer.toString('ascii', 0, 4) === 'RIFF' &&
+                buffer.toString('ascii', 8, 12) === 'WEBP';
+
+            if (!isJpeg && !isPng && !isWebp) {
+                return res.status(400).json({
+                    success: false,
+                    error: 'INVALID_IMAGE_CONTENT'
+                });
+            }
+
+            const extension = isJpeg ? 'jpg' : isPng ? 'png' : 'webp';
+            const filename = crypto.randomUUID() + '.' + extension;
+            const directory = path.join(DATA_DIR, 'community');
+
+            await fs.mkdir(directory, { recursive: true });
+            await fs.writeFile(path.join(directory, filename), buffer);
+
+            savedFile = path.join(directory, filename);
+            imagePath = 'uploads/community/' + filename;
+        }
+
         const post = community.createPost(
             req.user.id,
-            req.body?.content
+            req.body?.content,
+            imagePath
         );
 
         return res.status(201).json({
@@ -119,6 +170,10 @@ router.post('/', requireAuth, (req, res) => {
             post
         });
     } catch (error) {
+        if (savedFile) {
+            await fs.unlink(savedFile).catch(() => {});
+        }
+
         return sendError(res, error, 'COMMUNITY_POST_CREATE_FAILED');
     }
 });
@@ -136,7 +191,10 @@ router.get('/:postId', optionalAuth, (req, res) => {
     }
 
     try {
-        const post = community.getPost(Number(req.params.postId));
+        const post = community.getPost(
+            Number(req.params.postId),
+            req.user ? req.user.id : null
+        );
 
         if (!post || post.status !== 'published') {
             return res.status(404).json({

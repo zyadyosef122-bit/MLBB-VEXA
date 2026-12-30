@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0D0B14">
+    <title>تعديل الملف الشخصي | ABYSS STORE</title>
+    <link rel="stylesheet" href="assets/css/profile.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-icon">V</span> ABYSS <b>STORE</b></a>
+    <nav><a href="community.html">المجتمع</a><a href="profile.html">ملفي الشخصي</a></nav>
+</header>
+
+<main class="edit-container">
+    <div class="page-heading">
+        <span class="eyebrow">ACCOUNT SETTINGS</span>
+        <h1>تعديل الملف الشخصي</h1>
+        <p>حدّث بياناتك وصورتك الشخصية.</p>
+    </div>
+
+    <div id="editMessage" class="message" hidden></div>
+
+    <form id="profileForm" class="panel edit-panel">
+        <div class="avatar-editor">
+            <div id="avatarPreview" class="avatar large">A</div>
+            <div class="avatar-controls">
+                <strong>الصورة الشخصية</strong>
+                <p>JPG أو PNG أو WEBP · بحد أقصى 2MB</p>
+                <label class="upload-button" for="avatarFile">اختيار صورة</label>
+                <input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <button id="deleteAvatar" class="text-danger" type="button">حذف الصورة الحالية</button>
+            </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <label for="username">اسم المستخدم</label>
+        <input id="username" name="username" type="text" minlength="3" maxlength="20"
+            pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" required>
+        <small>من 3 إلى 20 حرفًا إنجليزيًا أو رقمًا أو _</small>
+
+        <label for="displayName">الاسم الظاهر</label>
+        <input id="displayName" name="display_name" type="text" maxlength="40" required>
+
+        <label for="bio">النبذة الشخصية</label>
+        <textarea id="bio" name="bio" maxlength="250" rows="4"
+            placeholder="اكتب نبذة قصيرة عنك..."></textarea>
+        <small>بحد أقصى 250 حرفًا.</small>
+
+        <button id="saveButton" class="primary-button" type="submit">حفظ التغييرات</button>
+        <a class="cancel-link" href="profile.html">إلغاء والعودة للملف الشخصي</a>
+    </form>
+</main>
+
+<footer>ABYSS STORE · ACCOUNT SETTINGS</footer>
+<script src="assets/js/edit-profile.js"></script>
+</body>
+</html>

@@ -96,6 +96,10 @@ function listPosts(options = {}) {
             p.image_path,
             p.created_at,
             p.updated_at,
+            COALESCE(p.mediation_enabled, 0) AS mediation_enabled,
+            u.username AS author_username,
+            COALESCE(NULLIF(u.display_name, ''), u.username) AS author_display_name,
+            u.avatar_path AS author_avatar_path,
 
             (SELECT COUNT(*)
              FROM community_likes l
@@ -114,6 +118,7 @@ function listPosts(options = {}) {
             ) THEN 1 ELSE 0 END AS viewer_liked
 
         FROM community_posts p
+        LEFT JOIN users u ON u.id = p.user_id
         WHERE p.status = 'published'
           AND (? IS NULL OR p.id < ?)
         ORDER BY p.id DESC
@@ -127,8 +132,9 @@ function listPosts(options = {}) {
     );
 }
 
-function getPost(postId) {
+function getPost(postId, viewerId = null) {
     const id = validId(postId);
+    const viewer = viewerId ? validId(viewerId) : null;
 
     return db.prepare(`
         SELECT
@@ -139,6 +145,10 @@ function getPost(postId) {
             p.status,
             p.created_at,
             p.updated_at,
+            COALESCE(p.mediation_enabled, 0) AS mediation_enabled,
+            u.username AS author_username,
+            COALESCE(NULLIF(u.display_name, ''), u.username) AS author_display_name,
+            u.avatar_path AS author_avatar_path,
 
             (SELECT COUNT(*)
              FROM community_likes l
@@ -147,21 +157,37 @@ function getPost(postId) {
             (SELECT COUNT(*)
              FROM community_comments c
              WHERE c.post_id = p.id
-               AND c.status = 'published') AS comments_count
+               AND c.status = 'published') AS comments_count,
+
+            CASE WHEN ? IS NOT NULL AND EXISTS (
+                SELECT 1
+                FROM community_likes l
+                WHERE l.post_id = p.id
+                  AND l.user_id = ?
+            ) THEN 1 ELSE 0 END AS viewer_liked
 
         FROM community_posts p
+        LEFT JOIN users u ON u.id = p.user_id
         WHERE p.id = ?
-    `).get(id) || null;
+    `).get(viewer, viewer, id) || null;
 }
 
 function createPost(userId, content, imagePath = null) {
     const uid = validId(userId);
-    const text = requiredText(content, 'INVALID_POST_CONTENT', 5000);
+    const text = String(content || '').trim();
     const image = optionalText(
         imagePath,
         'INVALID_IMAGE_PATH',
         500
     );
+
+    if (!text && !image) {
+        throw new Error('INVALID_POST_CONTENT');
+    }
+
+    if (text.length > 5000) {
+        throw new Error('INVALID_POST_CONTENT');
+    }
 
     const result = db.prepare(`
         INSERT INTO community_posts
@@ -183,7 +209,7 @@ function updatePost(postId, userId, content) {
             updated_at = CURRENT_TIMESTAMP
         WHERE id = ?
           AND user_id = ?
-          AND status = 'published'
+          AND c.status = 'published'
     `).run(text, id, uid);
 
     if (!result.changes) return null;
@@ -292,17 +318,21 @@ function listComments(postId, options = {}) {
 
     return db.prepare(`
         SELECT
-            id,
-            post_id,
-            user_id,
-            parent_id,
-            content,
-            created_at,
-            updated_at
-        FROM community_comments
-        WHERE post_id = ?
+            c.id,
+            c.post_id,
+            c.user_id,
+            c.parent_id,
+            c.content,
+            c.created_at,
+            c.updated_at,
+            u.username AS author_username,
+            COALESCE(NULLIF(u.display_name, ''), u.username) AS author_display_name,
+            u.avatar_path AS author_avatar_path
+        FROM community_comments c
+        LEFT JOIN users u ON u.id = c.user_id
+        WHERE c.post_id = ?
           AND status = 'published'
-        ORDER BY id ASC
+        ORDER BY c.id ASC
         LIMIT ?
     `).all(pid, limit);
 }

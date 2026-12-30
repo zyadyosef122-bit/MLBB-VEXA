@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABYSS ADMIN</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">ABYSS <span>ADMIN</span></div>
+<p>لوحة التحكم</p>
+<button class="nav active" data-page="overview">الرئيسية</button>
+<button class="nav" data-page="members">الأعضاء</button>
+<button class="nav" data-page="posts">المنشورات</button>
+<button class="nav" data-page="reports">البلاغات</button>
+<button class="nav" data-page="events">الأحداث</button>
+<a href="mediation-admin.html">إدارة الوساطة</a>
+<a href="community.html">العودة للمجتمع</a>
+</aside>
+<main class="main">
+<header>
+<div><small>ABYSS STORE / CONTROL CENTER</small><h1 id="pageTitle">الرئيسية</h1></div>
+<button id="refresh">تحديث البيانات</button>
+</header>
+<div id="notice"></div>
+<section class="page active" id="overview">
+<div class="welcome"><h2>مرحباً بك في لوحة الإدارة</h2><p>مركز إدارة مجتمع ABYSS STORE</p></div>
+<div class="stats" id="stats">جارٍ تحميل الإحصائيات...</div>
+</section>
+<section class="page" id="members">
+<div class="panel"><h2>الأعضاء</h2><input id="memberSearch" placeholder="ابحث بالاسم أو البريد"><div id="membersData"></div></div>
+</section>
+<section class="page" id="posts"><div class="panel"><h2>المنشورات</h2><div id="postsData"></div></div></section>
+<section class="page" id="reports"><div class="panel"><h2>البلاغات</h2><div id="reportsData"></div></div></section>
+<section class="page" id="events"><div class="panel"><h2>الأحداث</h2><div id="eventsData"></div></div></section>
+</main>
+</div>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
