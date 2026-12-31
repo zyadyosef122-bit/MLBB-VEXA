@@ -58,7 +58,10 @@
     });
 
     imageInput.addEventListener('change', () => {
-        clearPreview();
+        if (previewURL) URL.revokeObjectURL(previewURL);
+        previewURL = null;
+        previewBox.hidden = true;
+        preview.removeAttribute('src');
 
         const file = imageInput.files[0];
         if (!file) return;
