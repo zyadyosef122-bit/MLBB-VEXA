@@ -14,7 +14,6 @@ function requireAuth(req, res, next) {
 
     if (!user) {
         res.clearCookie('vexa_session');
-
         return res.status(401).json({
             success: false,
             error: 'INVALID_OR_EXPIRED_SESSION'
@@ -33,7 +32,7 @@ function requireAdmin(req, res, next) {
         });
     }
 
-    if (req.user.role !== 'admin') {
+    if (req.user.role !== 'admin' && !req.user.isOwner) {
         return res.status(403).json({
             success: false,
             error: 'ADMIN_ACCESS_REQUIRED'
@@ -43,7 +42,19 @@ function requireAdmin(req, res, next) {
     next();
 }
 
+function requireOwner(req, res, next) {
+    if (!req.user?.isOwner) {
+        return res.status(403).json({
+            success: false,
+            error: 'OWNER_ACCESS_REQUIRED'
+        });
+    }
+
+    next();
+}
+
 module.exports = {
     requireAuth,
-    requireAdmin
+    requireAdmin,
+    requireOwner
 };

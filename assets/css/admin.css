@@ -149,3 +149,63 @@ header{align-items:flex-start;flex-direction:column}
 .stat strong{font-size:22px}
 input{width:100%;min-width:0}
 }
+
+/* OWNER / ADMIN identity */
+.identity-badge{
+display:flex;
+align-items:center;
+gap:9px;
+margin-top:10px;
+font-size:13px;
+color:var(--text)
+}
+.role-badge{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:5px 11px;
+border-radius:20px;
+font-size:11px;
+font-weight:800;
+letter-spacing:.5px;
+white-space:nowrap
+}
+.owner-badge{
+color:#ffe6a0;
+background:rgba(234,179,8,.13);
+border:1px solid rgba(234,179,8,.55);
+box-shadow:0 0 12px rgba(234,179,8,.12)
+}
+.admin-badge{
+color:#ffb4b4;
+background:rgba(239,68,68,.13);
+border:1px solid rgba(239,68,68,.45)
+}
+.member-badge{
+color:#bae6fd;
+background:rgba(56,189,248,.12);
+border:1px solid rgba(56,189,248,.35)
+}
+.role-action{
+border:0;
+border-radius:8px;
+padding:8px 10px;
+font-weight:700;
+font-size:12px;
+cursor:pointer;
+white-space:nowrap
+}
+.promote-action{
+background:rgba(239,68,68,.15);
+color:#ffb4b4;
+border:1px solid rgba(239,68,68,.4)
+}
+.demote-action{
+background:rgba(148,163,184,.12);
+color:#e2e8f0;
+border:1px solid rgba(148,163,184,.35)
+}
+.role-action:disabled{
+opacity:.5;
+cursor:wait
+}

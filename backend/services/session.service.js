@@ -3,6 +3,17 @@ const db = require('../database/database');
 
 const SESSION_DURATION = 24 * 60 * 60 * 1000;
 
+function isOwnerEmail(email) {
+    const ownerEmail = String(
+        process.env.ABYSS_OWNER_EMAIL || ''
+    ).trim().toLowerCase();
+
+    return Boolean(
+        ownerEmail &&
+        String(email || '').trim().toLowerCase() === ownerEmail
+    );
+}
+
 function createSession(userId) {
     const token = crypto.randomBytes(32).toString('hex');
     const tokenHash = crypto
@@ -58,6 +69,7 @@ function getSession(token) {
         id: session.id,
         email: session.email,
         role: session.role,
+        isOwner: isOwnerEmail(session.email),
         community_role: session.community_role,
         username: session.username,
         display_name: session.display_name,
